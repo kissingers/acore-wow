@@ -880,6 +880,11 @@ bool ScriptMgr::AnticheatCheckMovementInfo(Player* player, MovementInfo const& m
     CALL_ENABLED_BOOLEAN_HOOKS(PlayerScript, PLAYERHOOK_ANTICHEAT_CHECK_MOVEMENT_INFO, !script->AnticheatCheckMovementInfo(player, movementInfo, mover, jump));
 }
 
+void ScriptMgr::AnticheatSetKnockback(Player* player, float vcos, float vsin, float speedXY, float speedZ)
+{
+    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ANTICHEAT_SET_KNOCKBACK, script->AnticheatSetKnockback(player, vcos, vsin, speedXY, speedZ));
+}
+
 bool ScriptMgr::OnPlayerCanUpdateSkill(Player* player, uint32 skillId)
 {
     CALL_ENABLED_BOOLEAN_HOOKS(PlayerScript, PLAYERHOOK_ON_CAN_UPDATE_SKILL, !script->OnPlayerCanUpdateSkill(player, skillId));

@@ -20754,6 +20754,7 @@ void Unit::KnockbackFrom(float x, float y, float speedXY, float speedZ)
         player->GetSession()->IncrementOrderCounter();
 
         player->SetCanKnockback(true);
+        sScriptMgr->AnticheatSetKnockback(player, vcos, vsin, speedXY, speedZ);
     }
 }
 

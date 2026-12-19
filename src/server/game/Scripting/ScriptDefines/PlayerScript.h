@@ -198,6 +198,7 @@ enum PlayerHook
     PLAYERHOOK_ANTICHEAT_UPDATE_MOVEMENT_INFO,
     PLAYERHOOK_ANTICHEAT_HANDLE_DOUBLE_JUMP,
     PLAYERHOOK_ANTICHEAT_CHECK_MOVEMENT_INFO,
+    PLAYERHOOK_ANTICHEAT_SET_KNOCKBACK,
     PLAYERHOOK_CAN_SEND_ERROR_ALREADY_LOOTED,
     PLAYERHOOK_ON_AFTER_CREATURE_LOOT,
     PLAYERHOOK_ON_AFTER_CREATURE_LOOT_MONEY,
@@ -742,6 +743,7 @@ public:
     virtual void AnticheatUpdateMovementInfo(Player* /*player*/, MovementInfo const& /*movementInfo*/) { }
     [[nodiscard]] virtual bool AnticheatHandleDoubleJump(Player* /*player*/, Unit* /*mover*/) { return true; }
     [[nodiscard]] virtual bool AnticheatCheckMovementInfo(Player* /*player*/, MovementInfo const& /*movementInfo*/, Unit* /*mover*/, bool /*jump*/) { return true; }
+    virtual void AnticheatSetKnockback(Player* /*player*/, float /*vcos*/, float /*vsin*/, float /*speedXY*/, float /*speedZ*/) { }
 
     /**
      * @brief This hook is called, to avoid displaying the error message that the body has already been stripped

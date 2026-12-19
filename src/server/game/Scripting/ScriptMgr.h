@@ -476,6 +476,7 @@ public: /* PlayerScript */
     void AnticheatSetJumpingbyOpcode(Player* player, bool jump);
     bool AnticheatHandleDoubleJump(Player* player, Unit* mover);
     bool AnticheatCheckMovementInfo(Player* player, MovementInfo const& movementInfo, Unit* mover, bool jump);
+    void AnticheatSetKnockback(Player* player, float vcos, float vsin, float speedXY, float speedZ);
 
 public: /* AccountScript */
     void OnAccountLogin(uint32 accountId);
