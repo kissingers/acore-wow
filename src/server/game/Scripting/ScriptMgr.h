@@ -468,15 +468,8 @@ public: /* PlayerScript */
     void OnPlayerGetReputationPriceDiscount(Player const* player, Creature const* creature, float& discount);
     void OnPlayerGetReputationPriceDiscount(Player const* player, FactionTemplateEntry const* factionTemplate, float& discount);
 
-    // Anti cheat
-    void AnticheatSetCanFlybyServer(Player* player, bool apply);
-    void AnticheatSetUnderACKmount(Player* player);
-    void AnticheatSetRootACKUpd(Player* player);
-    void AnticheatUpdateMovementInfo(Player* player, MovementInfo const& movementInfo);
-    void AnticheatSetJumpingbyOpcode(Player* player, bool jump);
-    bool AnticheatHandleDoubleJump(Player* player, Unit* mover);
-    bool AnticheatCheckMovementInfo(Player* player, MovementInfo const& movementInfo, Unit* mover, bool jump);
-    void AnticheatSetKnockback(Player* player, float vcos, float vsin, float speedXY, float speedZ);
+    // Anti cheat (eventType: 0=speed grace, 1=server move state, 2=impulse/knockback)
+    void AnticheatEvent(Player* player, uint8 eventType, uint32 moveFlag = 0, bool enable = false, float vcos = 0.0f, float vsin = 0.0f, float speedXY = 0.0f, float speedZ = 0.0f);
 
 public: /* AccountScript */
     void OnAccountLogin(uint32 accountId);

@@ -191,14 +191,7 @@ enum PlayerHook
     PLAYERHOOK_ON_QUEST_ABANDON,
     PLAYERHOOK_ON_GET_QUEST_RATE,
     PLAYERHOOK_ON_CAN_PLAYER_FLY_IN_ZONE,
-    PLAYERHOOK_ANTICHEAT_SET_CAN_FLY_BY_SERVER,
-    PLAYERHOOK_ANTICHEAT_SET_UNDER_ACK_MOUNT,
-    PLAYERHOOK_ANTICHEAT_SET_ROOT_ACK_UPD,
-    PLAYERHOOK_ANTICHEAT_SET_JUMPING_BY_OPCODE,
-    PLAYERHOOK_ANTICHEAT_UPDATE_MOVEMENT_INFO,
-    PLAYERHOOK_ANTICHEAT_HANDLE_DOUBLE_JUMP,
-    PLAYERHOOK_ANTICHEAT_CHECK_MOVEMENT_INFO,
-    PLAYERHOOK_ANTICHEAT_SET_KNOCKBACK,
+    PLAYERHOOK_ANTICHEAT_EVENT,
     PLAYERHOOK_CAN_SEND_ERROR_ALREADY_LOOTED,
     PLAYERHOOK_ON_AFTER_CREATURE_LOOT,
     PLAYERHOOK_ON_AFTER_CREATURE_LOOT_MONEY,
@@ -735,15 +728,8 @@ public:
      */
     [[nodiscard]] virtual bool OnPlayerCanFlyInZone(Player* /*player*/, uint32 /*mapId*/, uint32 /*zoneId*/, SpellInfo const* /*bySpell*/) { return true; }
 
-    // Passive Anticheat System
-    virtual void AnticheatSetCanFlybyServer(Player* /*player*/, bool /*apply*/) { }
-    virtual void AnticheatSetUnderACKmount(Player* /*player*/) { }
-    virtual void AnticheatSetRootACKUpd(Player* /*player*/) { }
-    virtual void AnticheatSetJumpingbyOpcode(Player* /*player*/, bool /*jump*/) { }
-    virtual void AnticheatUpdateMovementInfo(Player* /*player*/, MovementInfo const& /*movementInfo*/) { }
-    [[nodiscard]] virtual bool AnticheatHandleDoubleJump(Player* /*player*/, Unit* /*mover*/) { return true; }
-    [[nodiscard]] virtual bool AnticheatCheckMovementInfo(Player* /*player*/, MovementInfo const& /*movementInfo*/, Unit* /*mover*/, bool /*jump*/) { return true; }
-    virtual void AnticheatSetKnockback(Player* /*player*/, float /*vcos*/, float /*vsin*/, float /*speedXY*/, float /*speedZ*/) { }
+    // Passive Anticheat System (eventType: 0=speed grace, 1=server move state, 2=impulse/knockback)
+    virtual void AnticheatEvent(Player* /*player*/, uint8 /*eventType*/, uint32 /*moveFlag*/, bool /*enable*/, float /*vcos*/, float /*vsin*/, float /*speedXY*/, float /*speedZ*/) { }
 
     /**
      * @brief This hook is called, to avoid displaying the error message that the body has already been stripped

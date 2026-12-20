@@ -2890,7 +2890,7 @@ void AuraEffect::HandleFeignDeath(AuraApplication const* aurApp, uint8 mode, boo
 
     if (Player* targetPlayer = target->ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(targetPlayer);
+        sScriptMgr->AnticheatEvent(targetPlayer, 0);
     }
 
     if (apply)
@@ -3408,7 +3408,7 @@ void AuraEffect::HandleAuraWaterWalk(AuraApplication const* aurApp, uint8 mode, 
 
     if (Player* targetPlayer = target->ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(targetPlayer);
+        sScriptMgr->AnticheatEvent(targetPlayer, 0);
     }
 
     if (!apply)
@@ -3430,7 +3430,7 @@ void AuraEffect::HandleAuraFeatherFall(AuraApplication const* aurApp, uint8 mode
 
     if (Player* targetPlayer = target->ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(targetPlayer);
+        sScriptMgr->AnticheatEvent(targetPlayer, 0);
     }
 
     if (!apply)
@@ -3456,7 +3456,7 @@ void AuraEffect::HandleAuraHover(AuraApplication const* aurApp, uint8 mode, bool
 
     if (Player* targetPlayer = target->ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(targetPlayer);
+        sScriptMgr->AnticheatEvent(targetPlayer, 0);
     }
 
     if (!apply)
@@ -3787,7 +3787,7 @@ void AuraEffect::HandleAuraModIncreaseSpeed(AuraApplication const* aurApp, uint8
 
     if (Player* targetPlayer = target->ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(targetPlayer);
+        sScriptMgr->AnticheatEvent(targetPlayer, 0);
     }
 }
 
@@ -3832,7 +3832,7 @@ void AuraEffect::HandleAuraModIncreaseFlightSpeed(AuraApplication const* aurApp,
 
     if (Player* targetPlayer = target->ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(targetPlayer);
+        sScriptMgr->AnticheatEvent(targetPlayer, 0);
     }
 }
 
@@ -3847,7 +3847,7 @@ void AuraEffect::HandleAuraModIncreaseSwimSpeed(AuraApplication const* aurApp, u
 
     if (Player* targetPlayer = target->ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(targetPlayer);
+        sScriptMgr->AnticheatEvent(targetPlayer, 0);
     }
 }
 
@@ -3868,7 +3868,7 @@ void AuraEffect::HandleAuraModDecreaseSpeed(AuraApplication const* aurApp, uint8
 
     if (Player* targetPlayer = target->ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(targetPlayer);
+        sScriptMgr->AnticheatEvent(targetPlayer, 0);
     }
 }
 
@@ -3885,7 +3885,7 @@ void AuraEffect::HandleAuraModUseNormalSpeed(AuraApplication const* aurApp, uint
 
     if (Player* targetPlayer = target->ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(targetPlayer);
+        sScriptMgr->AnticheatEvent(targetPlayer, 0);
     }
 }
 

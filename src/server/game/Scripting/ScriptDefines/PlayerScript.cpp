@@ -844,45 +844,10 @@ void ScriptMgr::OnPlayerQuestAbandon(Player* player, uint32 questId)
     CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ON_QUEST_ABANDON, script->OnPlayerQuestAbandon(player, questId));
 }
 
-// Player anti cheat
-void ScriptMgr::AnticheatSetCanFlybyServer(Player* player, bool apply)
+// Player anti cheat (eventType: 0=speed grace, 1=server move state, 2=impulse/knockback)
+void ScriptMgr::AnticheatEvent(Player* player, uint8 eventType, uint32 moveFlag, bool enable, float vcos, float vsin, float speedXY, float speedZ)
 {
-    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ANTICHEAT_SET_CAN_FLY_BY_SERVER, script->AnticheatSetCanFlybyServer(player, apply));
-}
-
-void ScriptMgr::AnticheatSetUnderACKmount(Player* player)
-{
-    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ANTICHEAT_SET_UNDER_ACK_MOUNT, script->AnticheatSetUnderACKmount(player));
-}
-
-void ScriptMgr::AnticheatSetRootACKUpd(Player* player)
-{
-    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ANTICHEAT_SET_ROOT_ACK_UPD, script->AnticheatSetRootACKUpd(player));
-}
-
-void ScriptMgr::AnticheatSetJumpingbyOpcode(Player* player, bool jump)
-{
-    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ANTICHEAT_SET_JUMPING_BY_OPCODE, script->AnticheatSetJumpingbyOpcode(player, jump));
-}
-
-void ScriptMgr::AnticheatUpdateMovementInfo(Player* player, MovementInfo const& movementInfo)
-{
-    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ANTICHEAT_UPDATE_MOVEMENT_INFO, script->AnticheatUpdateMovementInfo(player, movementInfo));
-}
-
-bool ScriptMgr::AnticheatHandleDoubleJump(Player* player, Unit* mover)
-{
-    CALL_ENABLED_BOOLEAN_HOOKS(PlayerScript, PLAYERHOOK_ANTICHEAT_HANDLE_DOUBLE_JUMP, !script->AnticheatHandleDoubleJump(player, mover));
-}
-
-bool ScriptMgr::AnticheatCheckMovementInfo(Player* player, MovementInfo const& movementInfo, Unit* mover, bool jump)
-{
-    CALL_ENABLED_BOOLEAN_HOOKS(PlayerScript, PLAYERHOOK_ANTICHEAT_CHECK_MOVEMENT_INFO, !script->AnticheatCheckMovementInfo(player, movementInfo, mover, jump));
-}
-
-void ScriptMgr::AnticheatSetKnockback(Player* player, float vcos, float vsin, float speedXY, float speedZ)
-{
-    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ANTICHEAT_SET_KNOCKBACK, script->AnticheatSetKnockback(player, vcos, vsin, speedXY, speedZ));
+    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ANTICHEAT_EVENT, script->AnticheatEvent(player, eventType, moveFlag, enable, vcos, vsin, speedXY, speedZ));
 }
 
 bool ScriptMgr::OnPlayerCanUpdateSkill(Player* player, uint32 skillId)

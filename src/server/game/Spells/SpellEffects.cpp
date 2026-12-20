@@ -1259,7 +1259,7 @@ void Spell::EffectJump(SpellEffIndex effIndex)
 
     if (m_caster->IsPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(m_caster->ToPlayer());
+        sScriptMgr->AnticheatEvent(m_caster->ToPlayer(), 0);
     }
 }
 
@@ -1298,7 +1298,7 @@ void Spell::EffectJumpDest(SpellEffIndex effIndex)
 
         if (m_caster->IsPlayer())
         {
-            sScriptMgr->AnticheatSetUnderACKmount(m_caster->ToPlayer());
+            sScriptMgr->AnticheatEvent(m_caster->ToPlayer(), 0);
         }
 
         return;
@@ -1322,7 +1322,7 @@ void Spell::EffectJumpDest(SpellEffIndex effIndex)
 
     if (m_caster->IsPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(m_caster->ToPlayer());
+        sScriptMgr->AnticheatEvent(m_caster->ToPlayer(), 0);
     }
 }
 
@@ -1363,7 +1363,7 @@ void Spell::EffectTeleportUnits(SpellEffIndex /*effIndex*/)
 
     if (unitTarget->IsPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(unitTarget->ToPlayer());
+        sScriptMgr->AnticheatEvent(unitTarget->ToPlayer(), 0);
     }
 
     // Pre effects
@@ -5182,7 +5182,7 @@ void Spell::EffectCharge(SpellEffIndex /*effIndex*/)
 
         if (player)
         {
-            sScriptMgr->AnticheatSetUnderACKmount(player);
+            sScriptMgr->AnticheatEvent(player, 0);
         }
     }
 }
@@ -5207,7 +5207,7 @@ void Spell::EffectChargeDest(SpellEffIndex /*effIndex*/)
 
         if (m_caster->IsPlayer())
         {
-            sScriptMgr->AnticheatSetUnderACKmount(m_caster->ToPlayer());
+            sScriptMgr->AnticheatEvent(m_caster->ToPlayer(), 0);
         }
     }
 }
@@ -5282,7 +5282,7 @@ void Spell::EffectKnockBack(SpellEffIndex effIndex)
 
     if (unitTarget->IsPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(unitTarget->ToPlayer());
+        sScriptMgr->AnticheatEvent(unitTarget->ToPlayer(), 0);
     }
 }
 
@@ -5301,7 +5301,7 @@ void Spell::EffectLeapBack(SpellEffIndex effIndex)
 
     if (m_caster->IsPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(m_caster->ToPlayer());
+        sScriptMgr->AnticheatEvent(m_caster->ToPlayer(), 0);
     }
 
     // xinef: changes fall time
@@ -5400,7 +5400,7 @@ void Spell::EffectPullTowards(SpellEffIndex effIndex)
 
     if (unitTarget->IsPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(unitTarget->ToPlayer());
+        sScriptMgr->AnticheatEvent(unitTarget->ToPlayer(), 0);
     }
 }
 

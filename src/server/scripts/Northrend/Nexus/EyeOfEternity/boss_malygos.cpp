@@ -481,7 +481,7 @@ struct boss_malygos : public BossAI
                         data << player->GetPackGUID();
                         player->SendMessageToSet(&data, true);
 
-                        sScriptMgr->AnticheatSetUnderACKmount(player);
+                        sScriptMgr->AnticheatEvent(player, 0);
 
                         player->SetGuidValue(PLAYER_FARSIGHT, vp->GetGUID());
                         vortex->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
@@ -652,7 +652,7 @@ struct boss_malygos : public BossAI
             {
                 if (player->IsAlive() && !player->IsGameMaster())
                 {
-                    sScriptMgr->AnticheatSetUnderACKmount(player);
+                    sScriptMgr->AnticheatEvent(player, 0);
                     player->CastSpell(player, SPELL_SUMMON_RED_DRAGON_BUDDY, true);
                 }
             });
@@ -817,8 +817,7 @@ struct npc_vortex_ride : public VehicleAI
         player->RemoveAura(SPELL_FREEZE_ANIM);
         player->SetGuidValue(PLAYER_FARSIGHT, ObjectGuid::Empty);
 
-        sScriptMgr->AnticheatSetCanFlybyServer(player, false);
-        sScriptMgr->AnticheatSetUnderACKmount(player);
+        sScriptMgr->AnticheatEvent(player, 0);
     }
 
     void UpdateAI(uint32 diff) override

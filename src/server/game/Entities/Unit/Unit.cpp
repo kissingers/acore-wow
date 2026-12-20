@@ -14404,7 +14404,7 @@ void Unit::Mount(uint32 mount, uint32 VehicleId, uint32 creatureEntry)
     //end npcbot
     if (Player* player = ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(player);
+        sScriptMgr->AnticheatEvent(player, 0);
 
         // mount as a vehicle
         if (VehicleId)
@@ -14509,7 +14509,7 @@ void Unit::Dismount()
     // (it could probably happen when logging in after a previous crash)
     if (Player* player = ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(player);
+        sScriptMgr->AnticheatEvent(player, 0);
 
         if (Pet* pPet = player->GetPet())
         {
@@ -19574,10 +19574,6 @@ void Unit::SetControlled(bool apply, UnitState state, Unit* source /*= nullptr*/
                 break;
         }
 
-        if (IsPlayer())
-        {
-            sScriptMgr->AnticheatSetRootACKUpd(ToPlayer());
-        }
     }
     else
     {
@@ -19762,6 +19758,7 @@ void Unit::SendMoveRoot(bool apply)
         data << counter;
         client->GetSession()->SendPacket(&data);
         client->GetSession()->IncrementOrderCounter();
+        sScriptMgr->AnticheatEvent(const_cast<Player*>(client), 1, MOVEMENTFLAG_ROOT, apply);
     }
 }
 
@@ -20148,7 +20145,7 @@ void Unit::RemoveCharmedBy(Unit* charmer)
 
     if (Player* player = ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(player);
+        sScriptMgr->AnticheatEvent(player, 0);
     }
 
     // xinef: restore threat
@@ -20754,7 +20751,7 @@ void Unit::KnockbackFrom(float x, float y, float speedXY, float speedZ)
         player->GetSession()->IncrementOrderCounter();
 
         player->SetCanKnockback(true);
-        sScriptMgr->AnticheatSetKnockback(player, vcos, vsin, speedXY, speedZ);
+        sScriptMgr->AnticheatEvent(player, 2, 0, false, vcos, vsin, speedXY, speedZ);
     }
 }
 
@@ -21032,7 +21029,11 @@ void Unit::JumpTo(float speedXY, float speedZ, bool forward)
         data << float(speedXY);                                 // Horizontal speed
         data << float(-speedZ);                                 // Z Movement speed (vertical)
 
-        ToPlayer()->SendDirectMessage(&data);
+        if (Player* plr = ToPlayer())
+        {
+            plr->SendDirectMessage(&data);
+            sScriptMgr->AnticheatEvent(plr, 2, 0, false, vcos, vsin, speedXY, speedZ);
+        }
     }
 }
 
@@ -21135,7 +21136,7 @@ void Unit::EnterVehicle(Unit* base, int8 seatId)
 
     if (Player* player = ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(player);
+        sScriptMgr->AnticheatEvent(player, 0);
     }
 }
 
@@ -21177,7 +21178,7 @@ void Unit::_EnterVehicle(Vehicle* vehicle, int8 seatId, AuraApplication const* a
         if (vehicle->GetBase()->IsPlayer() && player->IsInCombat())
             return;
 
-        sScriptMgr->AnticheatSetUnderACKmount(player);
+        sScriptMgr->AnticheatEvent(player, 0);
 
         InterruptNonMeleeSpells(false);
         player->StopCastingCharm();
@@ -21249,7 +21250,7 @@ void Unit::ExitVehicle(Position const* /*exitPosition*/)
 
     if (Player* player = ToPlayer())
     {
-        sScriptMgr->AnticheatSetUnderACKmount(player);
+        sScriptMgr->AnticheatEvent(player, 0);
     }
 }
 
@@ -21321,7 +21322,7 @@ void Unit::_ExitVehicle(Position const* exitPosition)
     {
         player->SetFallInformation(GameTime::GetGameTime().count(), GetPositionZ());
 
-        sScriptMgr->AnticheatSetUnderACKmount(player);
+        sScriptMgr->AnticheatEvent(player, 0);
     }
 
     // xinef: hack for flameleviathan seat vehicle
@@ -22109,6 +22110,7 @@ void Unit::SetDisableGravity(bool enable)
             data << counter;
             player->GetSession()->SendPacket(&data);
             player->GetSession()->IncrementOrderCounter();
+            sScriptMgr->AnticheatEvent(const_cast<Player*>(player), 1, MOVEMENTFLAG_DISABLE_GRAVITY, enable);
             return;
         }
     }
@@ -22170,6 +22172,7 @@ void Unit::SetCanFly(bool enable)
             data << counter;
             player->SendDirectMessage(&data);
             player->GetSession()->IncrementOrderCounter();
+            sScriptMgr->AnticheatEvent(const_cast<Player*>(player), 1, MOVEMENTFLAG_CAN_FLY, enable);
             return;
         }
     }
@@ -22206,6 +22209,7 @@ void Unit::SetFeatherFall(bool enable)
             data << counter;
             player->SendDirectMessage(&data);
             player->GetSession()->IncrementOrderCounter();
+            sScriptMgr->AnticheatEvent(const_cast<Player*>(player), 1, MOVEMENTFLAG_FALLING_SLOW, enable);
 
             // start fall from current height
             if (!enable)
@@ -22264,6 +22268,7 @@ void Unit::SetHover(bool enable)
             data << counter;
             player->SendDirectMessage(&data);
             player->GetSession()->IncrementOrderCounter();
+            sScriptMgr->AnticheatEvent(const_cast<Player*>(player), 1, MOVEMENTFLAG_HOVER, enable);
             return;
         }
     }
@@ -22299,6 +22304,7 @@ void Unit::SetWaterWalking(bool enable)
             data << counter;
             player->SendDirectMessage(&data);
             player->GetSession()->IncrementOrderCounter();
+            sScriptMgr->AnticheatEvent(const_cast<Player*>(player), 1, MOVEMENTFLAG_WATERWALKING, enable);
             return;
         }
     }

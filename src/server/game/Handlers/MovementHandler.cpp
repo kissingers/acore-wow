@@ -467,7 +467,7 @@ void WorldSession::HandleMoverRelocation(MovementInfo& movementInfo, Unit* mover
         if (Transport* transport = mover->GetTransport())
         {
             if (mover->IsPlayer())
-                sScriptMgr->AnticheatSetUnderACKmount(mover->ToPlayer()); // just for safe
+                sScriptMgr->AnticheatEvent(mover->ToPlayer(), 0); // just for safe
 
             transport->RemovePassenger(mover);
             mover->SetTransport(nullptr);
@@ -521,14 +521,7 @@ void WorldSession::HandleMoverRelocation(MovementInfo& movementInfo, Unit* mover
 bool WorldSession::VerifyMovementInfo(MovementInfo const& movementInfo, Player* plrMover, Unit* mover, Opcodes opcode) const
 {
     if (!movementInfo.pos.IsPositionValid())
-    {
-        if (plrMover)
-        {
-            sScriptMgr->AnticheatUpdateMovementInfo(plrMover, movementInfo);
-        }
-
         return false;
-    }
 
     if (!mover->movespline->Finalized())
     {
@@ -541,56 +534,18 @@ bool WorldSession::VerifyMovementInfo(MovementInfo const& movementInfo, Player* 
     {
         // Xinef: skip moving packets
         if (movementInfo.HasMovementFlag(MOVEMENTFLAG_MASK_MOVING))
-        {
-            if (plrMover)
-            {
-                sScriptMgr->AnticheatUpdateMovementInfo(plrMover, movementInfo);
-            }
             return false;
-        }
-    }
-
-    bool jumpopcode = false;
-    if (opcode == MSG_MOVE_JUMP)
-    {
-        jumpopcode = true;
-        if (plrMover && !sScriptMgr->AnticheatHandleDoubleJump(plrMover, mover))
-        {
-            plrMover->GetSession()->KickPlayer();
-            return false;
-        }
-    }
-
-    /* start some hack detection */
-    if (plrMover && !sScriptMgr->AnticheatCheckMovementInfo(plrMover, movementInfo, mover, jumpopcode))
-    {
-        plrMover->GetSession()->KickPlayer();
-        return false;
     }
 
     if (movementInfo.HasMovementFlag(MOVEMENTFLAG_ONTRANSPORT))
     {
         // We were teleported, skip packets that were broadcast before teleport
         if (movementInfo.pos.GetExactDist2d(mover) > SIZE_OF_GRIDS)
-        {
-            if (plrMover)
-            {
-                sScriptMgr->AnticheatUpdateMovementInfo(plrMover, movementInfo);
-                //LOG_INFO("anticheat", "MovementHandler:: 2 We were teleported, skip packets that were broadcast before teleport");
-            }
             return false;
-        }
 
         if (!Acore::IsValidMapCoord(movementInfo.pos.GetPositionX() + movementInfo.transport.pos.GetPositionX(), movementInfo.pos.GetPositionY() + movementInfo.transport.pos.GetPositionY(),
             movementInfo.pos.GetPositionZ() + movementInfo.transport.pos.GetPositionZ(), movementInfo.pos.GetOrientation() + movementInfo.transport.pos.GetOrientation()))
-        {
-            if (plrMover)
-            {
-                sScriptMgr->AnticheatUpdateMovementInfo(plrMover, movementInfo);
-            }
-
             return false;
-        }
     }
 
     // rooted mover sent packet without root or moving AND root - ignore, due to client crash possibility
@@ -621,22 +576,11 @@ bool WorldSession::ProcessMovementInfo(MovementInfo& movementInfo, Unit* mover, 
 
     // fall damage generation (ignore in flight case that can be triggered also at lags in moment teleportation to another map).
     if (opcode == MSG_MOVE_FALL_LAND && plrMover && !plrMover->IsInFlight())
-    {
         plrMover->HandleFall(movementInfo);
-
-        sScriptMgr->AnticheatSetJumpingbyOpcode(plrMover, false);
-    }
 
     // interrupt parachutes upon falling or landing in water
     if (opcode == MSG_MOVE_FALL_LAND || opcode == MSG_MOVE_START_SWIM)
-    {
         mover->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_LANDING); // Parachutes
-
-        if (plrMover)
-        {
-            sScriptMgr->AnticheatSetJumpingbyOpcode(plrMover, false);
-        }
-    }
 
     if (plrMover && ((movementInfo.flags & MOVEMENTFLAG_SWIMMING) != 0) != plrMover->IsInWater())
     {
@@ -733,7 +677,7 @@ void WorldSession::HandleForceSpeedChangeAck(WorldPacket& recvData)
             return;
     }
 
-    sScriptMgr->AnticheatSetUnderACKmount(_player);
+    sScriptMgr->AnticheatEvent(_player, 0);
 
     SpeedOpcodePair const& speedOpcodes = SetSpeed2Opc_table[move_type];
     WorldPacket data(speedOpcodes[static_cast<size_t>(SpeedOpcodeIndex::ACK_RESPONSE)], 18);
