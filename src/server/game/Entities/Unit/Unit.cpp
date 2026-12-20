@@ -8552,10 +8552,10 @@ bool Unit::HandleDummyAuraProc(Unit* victim, uint32 damage, AuraEffect* triggere
                                 return false;
                             }
 
-                            uint32 effectiveHeal = healInfo->GetEffectiveHeal();
+							uint32 effectiveHeal = (healInfo->GetEffectiveHeal() + healInfo->GetHeal()) / 2;
                             if (effectiveHeal)
                             {
-                                // heal amount
+                                // heal amount 修改防骑的灵魂协调,有效治疗获得全部效果,无效治疗获得一半效果
                                 basepoints0 = int32(CalculatePct(effectiveHeal, triggerAmount));
                                 target = this;
 
