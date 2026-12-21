@@ -15609,6 +15609,9 @@ void Unit::SetSpeed(UnitMoveType mtype, float rate, bool forced)
 
     m_speed_rate[mtype] = rate;
 
+    if (Player* player = ToPlayer())
+        sScriptMgr->AnticheatEvent(player, 0);
+
     propagateSpeedChange();
 
     SpeedOpcodePair const& speedOpcodes = SetSpeed2Opc_table[mtype];

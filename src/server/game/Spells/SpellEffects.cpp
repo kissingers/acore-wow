@@ -1259,7 +1259,7 @@ void Spell::EffectJump(SpellEffIndex effIndex)
 
     if (m_caster->IsPlayer())
     {
-        sScriptMgr->AnticheatEvent(m_caster->ToPlayer(), 0);
+        sScriptMgr->AnticheatEvent(m_caster->ToPlayer(), 2, 0, false, 0.0f, 0.0f, speedXY, speedZ);
     }
 }
 
@@ -1322,7 +1322,7 @@ void Spell::EffectJumpDest(SpellEffIndex effIndex)
 
     if (m_caster->IsPlayer())
     {
-        sScriptMgr->AnticheatEvent(m_caster->ToPlayer(), 0);
+        sScriptMgr->AnticheatEvent(m_caster->ToPlayer(), 2, 0, false, 0.0f, 0.0f, speedXY, speedZ);
     }
 }
 
@@ -5182,7 +5182,7 @@ void Spell::EffectCharge(SpellEffIndex /*effIndex*/)
 
         if (player)
         {
-            sScriptMgr->AnticheatEvent(player, 0);
+            sScriptMgr->AnticheatEvent(player, 2, 0, false, 0.0f, 0.0f, speed, 0.0f);
         }
     }
 }
@@ -5207,7 +5207,7 @@ void Spell::EffectChargeDest(SpellEffIndex /*effIndex*/)
 
         if (m_caster->IsPlayer())
         {
-            sScriptMgr->AnticheatEvent(m_caster->ToPlayer(), 0);
+            sScriptMgr->AnticheatEvent(m_caster->ToPlayer(), 2, 0, false, 0.0f, 0.0f, SPEED_CHARGE, 0.0f);
         }
     }
 }
@@ -5400,7 +5400,7 @@ void Spell::EffectPullTowards(SpellEffIndex effIndex)
 
     if (unitTarget->IsPlayer())
     {
-        sScriptMgr->AnticheatEvent(unitTarget->ToPlayer(), 0);
+        sScriptMgr->AnticheatEvent(unitTarget->ToPlayer(), 2, 0, false, 0.0f, 0.0f, speedXY, speedZ);
     }
 }
 
