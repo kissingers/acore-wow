@@ -1511,6 +1511,13 @@ void World::ShutdownMsg(bool show, Player* player, std::string const& reason)
 
         ServerMessageType msgid = (_shutdownMask & SHUTDOWN_MASK_RESTART) ? SERVER_MSG_RESTART_TIME : SERVER_MSG_SHUTDOWN_TIME;
         sWorldSessionMgr->SendServerMessage(msgid, str, player);
+
+        // 同步向在线玩家发送屏幕中央红字倒计时（保留原有聊天栏黄字提示，直接复用 str）
+        std::string notif = ((_shutdownMask & SHUTDOWN_MASK_RESTART) ? "|cffff2020服务器重启倒计时：" : "|cffff2020服务器关闭倒计时：") + str + "|r";
+        WorldPacket notifData(SMSG_NOTIFICATION, notif.size() + 1);
+        notifData << notif;
+        sWorldSessionMgr->SendGlobalMessage(&notifData);
+
         LOG_WARN("server.worldserver", "Server {} in {}", (_shutdownMask & SHUTDOWN_MASK_RESTART ? "restarting" : "shutdown"), str);
     }
 }
