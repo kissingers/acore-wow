@@ -769,6 +769,11 @@ bool ScriptMgr::OnPlayerCanEnterMap(Player* player, MapEntry const* entry, Insta
     CALL_ENABLED_BOOLEAN_HOOKS(PlayerScript, PLAYERHOOK_CAN_ENTER_MAP, !script->OnPlayerCanEnterMap(player, entry, instance, mapDiff, loginCheck));
 }
 
+void ScriptMgr::OnPlayerCanBypassMapExpansion(Player* player, MapEntry const* entry, bool& allow)
+{
+    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ON_CAN_BYPASS_MAP_EXPANSION, script->OnPlayerCanBypassMapExpansion(player, entry, allow));
+}
+
 bool ScriptMgr::OnPlayerCanInitTrade(Player* player, Player* target)
 {
     CALL_ENABLED_BOOLEAN_HOOKS(PlayerScript, PLAYERHOOK_CAN_INIT_TRADE, !script->OnPlayerCanInitTrade(player, target));

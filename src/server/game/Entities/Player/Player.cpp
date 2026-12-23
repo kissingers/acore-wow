@@ -1395,7 +1395,10 @@ bool Player::TeleportTo(uint32 mapid, float x, float y, float z, float orientati
     }
 
     // client without expansion support
+    bool allowBypassExpansion = false;
     if (GetSession()->Expansion() < mEntry->Expansion())
+        sScriptMgr->OnPlayerCanBypassMapExpansion(this, mEntry, allowBypassExpansion);
+    if (GetSession()->Expansion() < mEntry->Expansion() && !allowBypassExpansion)
     {
         LOG_DEBUG("maps", "Player {} using client without required expansion tried teleport to non accessible map {}", GetName(), mapid);
 

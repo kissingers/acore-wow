@@ -5333,7 +5333,10 @@ bool Player::LoadFromDB(ObjectGuid playerGuid, CharacterDatabaseQueryHolder cons
     // client without expansion support
     if (mapEntry)
     {
+        bool allowBypassExpansion = false;
         if (GetSession()->Expansion() < mapEntry->Expansion())
+            sScriptMgr->OnPlayerCanBypassMapExpansion(this, mapEntry, allowBypassExpansion);
+        if (GetSession()->Expansion() < mapEntry->Expansion() && !allowBypassExpansion)
         {
             LOG_DEBUG("entities.player.loading", "Player {} using client without required expansion tried login at non accessible map {}", GetName(), mapId);
             RelocateToHomebind();
