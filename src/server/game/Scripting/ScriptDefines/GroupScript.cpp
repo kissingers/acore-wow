@@ -64,6 +64,13 @@ void ScriptMgr::OnCreate(Group* group, Player* leader)
     CALL_ENABLED_HOOKS(GroupScript, GROUPHOOK_ON_CREATE, script->OnCreate(group, leader));
 }
 
+bool ScriptMgr::CanGroupChangeLootMethod(Group* group, Player* player, uint32 lootMethod)
+{
+    ASSERT(group);
+
+    CALL_ENABLED_BOOLEAN_HOOKS(GroupScript, GROUPHOOK_CAN_CHANGE_LOOT_METHOD, !script->CanGroupChangeLootMethod(group, player, lootMethod));
+}
+
 GroupScript::GroupScript(const char* name, std::vector<uint16> enabledHooks)
     : ScriptObject(name, GROUPHOOK_END)
 {

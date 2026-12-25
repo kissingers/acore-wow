@@ -480,6 +480,9 @@ void WorldSession::HandleLootMethodOpcode(WorldPacket& recvData)
     if (!group->IsLeader(GetPlayer()->GetGUID()) || group->isLFGGroup(true))
         return;
 
+    if (!sScriptMgr->CanGroupChangeLootMethod(group, GetPlayer(), lootMethod))
+        return;
+
     if (lootMethod > NEED_BEFORE_GREED)
         return;
 

@@ -31,6 +31,7 @@ enum GroupHook
     GROUPHOOK_ON_DISBAND,
     GROUPHOOK_CAN_GROUP_JOIN_BATTLEGROUND_QUEUE,
     GROUPHOOK_ON_CREATE,
+    GROUPHOOK_CAN_CHANGE_LOOT_METHOD,
     GROUPHOOK_END
 };
 
@@ -62,6 +63,8 @@ public:
     [[nodiscard]] virtual bool CanGroupJoinBattlegroundQueue(Group const* /*group*/, Player* /*member*/, Battleground const* /*bgTemplate*/, uint32 /*MinPlayerCount*/, bool /*isRated*/, uint32 /*arenaSlot*/) { return true; }
 
     virtual void OnCreate(Group* /*group*/, Player* /*leader*/) { }
+
+    [[nodiscard]] virtual bool CanGroupChangeLootMethod(Group* /*group*/, Player* /*player*/, uint32 /*lootMethod*/) { return true; }
 };
 
 #endif
